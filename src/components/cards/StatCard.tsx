@@ -1,5 +1,6 @@
 import {
   DollarSign,
+  CreditCard,
   Users,
   Activity,
   TrendingDown,
@@ -10,6 +11,7 @@ import { cn } from "@/lib/utils";
 
 const iconMap: Record<string, LucideIcon> = {
   DollarSign,
+  CreditCard,
   Users,
   Activity,
   TrendingDown,
@@ -57,7 +59,7 @@ export default function StatCard({ title, value, change, icon }: StatCardProps) 
           {isPositive ? "+" : ""}
           {change}%
         </span>
-        <span className="text-sm text-gray-400">vs last month</span>
+        <span className="text-sm text-gray-400">from last month</span>
       </div>
     </div>
   );

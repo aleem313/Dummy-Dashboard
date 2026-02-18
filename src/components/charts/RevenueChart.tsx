@@ -16,8 +16,8 @@ export default function RevenueChart() {
   return (
     <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
       <div className="mb-6">
-        <h3 className="text-lg font-semibold text-gray-900">Revenue Overview</h3>
-        <p className="text-sm text-gray-500">Monthly revenue vs target</p>
+        <h3 className="text-lg font-semibold text-gray-900">Monthly Recurring Revenue</h3>
+        <p className="text-sm text-gray-500">MRR vs target over the last 12 months</p>
       </div>
       <div className="h-[300px]">
         <ResponsiveContainer width="100%" height="100%">

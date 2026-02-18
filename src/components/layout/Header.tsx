@@ -10,7 +10,7 @@ export default function Header() {
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
         <input
           type="text"
-          placeholder="Search anything..."
+          placeholder="Search customers, reports..."
           className="h-10 w-full rounded-lg border border-gray-200 bg-gray-50 pl-10 pr-4 text-sm text-gray-900 placeholder-gray-400 outline-none transition-colors focus:border-indigo-500 focus:bg-white focus:ring-1 focus:ring-indigo-500"
         />
       </div>
@@ -30,7 +30,7 @@ export default function Header() {
           </div>
           <div className="hidden text-left sm:block">
             <p className="text-sm font-medium text-gray-900">Aleem Khan</p>
-            <p className="text-xs text-gray-500">Admin</p>
+            <p className="text-xs text-gray-500">Workspace Owner</p>
           </div>
         </button>
       </div>

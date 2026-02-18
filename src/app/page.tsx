@@ -10,9 +10,9 @@ export default function Home() {
     <div className="mx-auto max-w-7xl space-y-6">
       {/* Page title */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Welcome back, Aleem</h1>
         <p className="text-sm text-gray-500">
-          Welcome back! Here&apos;s what&apos;s happening with your business.
+          Here&apos;s your business overview for February 2026
         </p>
       </div>
 

@@ -10,8 +10,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "SaaSFlow - Analytics Dashboard",
-  description: "Modern SaaS analytics dashboard",
+  title: "Pulse — Analytics Dashboard",
+  description: "Revenue analytics and customer insights platform",
 };
 
 export default function RootLayout({

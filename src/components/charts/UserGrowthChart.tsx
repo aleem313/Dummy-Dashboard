@@ -17,7 +17,7 @@ export default function UserGrowthChart() {
     <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
       <div className="mb-6">
         <h3 className="text-lg font-semibold text-gray-900">User Growth</h3>
-        <p className="text-sm text-gray-500">New vs returning users</p>
+        <p className="text-sm text-gray-500">Monthly active users by type</p>
       </div>
       <div className="h-[300px]">
         <ResponsiveContainer width="100%" height="100%">

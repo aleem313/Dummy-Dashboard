@@ -5,18 +5,27 @@ import {
   LayoutDashboard,
   BarChart3,
   Users,
-  Package,
+  DollarSign,
+  Blocks,
+  FileBarChart,
+  UsersRound,
   Settings,
   ChevronLeft,
-  Zap,
+  Activity,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const navItems = [
+const mainNavItems = [
   { icon: LayoutDashboard, label: "Dashboard", active: true },
   { icon: BarChart3, label: "Analytics", active: false },
   { icon: Users, label: "Customers", active: false },
-  { icon: Package, label: "Products", active: false },
+  { icon: DollarSign, label: "Revenue", active: false },
+];
+
+const workspaceNavItems = [
+  { icon: Blocks, label: "Integrations", active: false },
+  { icon: FileBarChart, label: "Reports", active: false },
+  { icon: UsersRound, label: "Team", active: false },
   { icon: Settings, label: "Settings", active: false },
 ];
 
@@ -36,29 +45,60 @@ export default function Sidebar() {
         {/* Logo */}
         <div className="flex h-16 items-center gap-3 border-b border-gray-800 px-4">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-600">
-            <Zap className="h-5 w-5" />
+            <Activity className="h-5 w-5" />
           </div>
           {!collapsed && (
-            <span className="text-lg font-bold tracking-tight">SaaSFlow</span>
+            <span className="text-lg font-bold tracking-tight">Pulse</span>
           )}
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 space-y-1 px-3 py-4">
-          {navItems.map((item) => (
-            <button
-              key={item.label}
-              className={cn(
-                "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                item.active
-                  ? "bg-indigo-600/20 text-indigo-400"
-                  : "text-gray-400 hover:bg-gray-800 hover:text-white"
-              )}
-            >
-              <item.icon className="h-5 w-5 shrink-0" />
-              {!collapsed && <span>{item.label}</span>}
-            </button>
-          ))}
+        <nav className="flex-1 space-y-6 px-3 py-4">
+          {/* Main section */}
+          <div className="space-y-1">
+            {!collapsed && (
+              <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                Main
+              </p>
+            )}
+            {mainNavItems.map((item) => (
+              <button
+                key={item.label}
+                className={cn(
+                  "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                  item.active
+                    ? "bg-indigo-600/20 text-indigo-400"
+                    : "text-gray-400 hover:bg-gray-800 hover:text-white"
+                )}
+              >
+                <item.icon className="h-5 w-5 shrink-0" />
+                {!collapsed && <span>{item.label}</span>}
+              </button>
+            ))}
+          </div>
+
+          {/* Workspace section */}
+          <div className="space-y-1">
+            {!collapsed && (
+              <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                Workspace
+              </p>
+            )}
+            {workspaceNavItems.map((item) => (
+              <button
+                key={item.label}
+                className={cn(
+                  "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                  item.active
+                    ? "bg-indigo-600/20 text-indigo-400"
+                    : "text-gray-400 hover:bg-gray-800 hover:text-white"
+                )}
+              >
+                <item.icon className="h-5 w-5 shrink-0" />
+                {!collapsed && <span>{item.label}</span>}
+              </button>
+            ))}
+          </div>
         </nav>
 
         {/* Collapse toggle */}
