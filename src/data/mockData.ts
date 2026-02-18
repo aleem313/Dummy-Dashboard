@@ -26,32 +26,20 @@ export const statsData = [
 ];
 
 export const revenueData = [
-  { month: "Mar", revenue: 52400, target: 50000 },
-  { month: "Apr", revenue: 55800, target: 53000 },
-  { month: "May", revenue: 58200, target: 56000 },
-  { month: "Jun", revenue: 54900, target: 59000 },
-  { month: "Jul", revenue: 53100, target: 61000 },
-  { month: "Aug", revenue: 56300, target: 63000 },
-  { month: "Sep", revenue: 62700, target: 65000 },
-  { month: "Oct", revenue: 68400, target: 67000 },
-  { month: "Nov", revenue: 74100, target: 70000 },
-  { month: "Dec", revenue: 79800, target: 73000 },
-  { month: "Jan", revenue: 78500, target: 76000 },
+  { month: "Sep", revenue: 4200, target: 5000 },
+  { month: "Oct", revenue: 5800, target: 10000 },
+  { month: "Nov", revenue: 18400, target: 20000 },
+  { month: "Dec", revenue: 42100, target: 40000 },
+  { month: "Jan", revenue: 64700, target: 60000 },
   { month: "Feb", revenue: 84231, target: 80000 },
 ];
 
 export const userGrowthData = [
-  { month: "Mar", newUsers: 980, returning: 7200 },
-  { month: "Apr", newUsers: 1120, returning: 7450 },
-  { month: "May", newUsers: 1340, returning: 7800 },
-  { month: "Jun", newUsers: 1080, returning: 7600 },
-  { month: "Jul", newUsers: 950, returning: 7550 },
-  { month: "Aug", newUsers: 1210, returning: 7900 },
-  { month: "Sep", newUsers: 1450, returning: 8300 },
-  { month: "Oct", newUsers: 1680, returning: 8750 },
-  { month: "Nov", newUsers: 1820, returning: 9100 },
-  { month: "Dec", newUsers: 1950, returning: 9600 },
-  { month: "Jan", newUsers: 1740, returning: 9400 },
+  { month: "Sep", newUsers: 120, returning: 80 },
+  { month: "Oct", newUsers: 180, returning: 250 },
+  { month: "Nov", newUsers: 540, returning: 1200 },
+  { month: "Dec", newUsers: 1100, returning: 4800 },
+  { month: "Jan", newUsers: 1520, returning: 7600 },
   { month: "Feb", newUsers: 1847, returning: 9820 },
 ];
 

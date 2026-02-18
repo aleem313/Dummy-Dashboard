@@ -11,13 +11,21 @@ import {
   Legend,
 } from "recharts";
 import { revenueData } from "@/data/mockData";
+import { useTheme } from "next-themes";
 
 export default function RevenueChart() {
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
+  const gridColor = isDark ? "#334155" : "#f1f5f9";
+  const tickColor = "#94a3b8";
+  const tooltipBg = isDark ? "#1e293b" : "#fff";
+  const tooltipBorder = isDark ? "#334155" : "#e2e8f0";
+
   return (
-    <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
+    <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
       <div className="mb-6">
-        <h3 className="text-lg font-semibold text-gray-900">Monthly Recurring Revenue</h3>
-        <p className="text-sm text-gray-500">MRR vs target over the last 12 months</p>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Monthly Recurring Revenue</h3>
+        <p className="text-sm text-gray-500 dark:text-gray-400">MRR vs target over the last 6 months</p>
       </div>
       <div className="h-[300px]">
         <ResponsiveContainer width="100%" height="100%">
@@ -32,26 +40,28 @@ export default function RevenueChart() {
                 <stop offset="95%" stopColor="#94a3b8" stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+            <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
             <XAxis
               dataKey="month"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#94a3b8", fontSize: 12 }}
+              tick={{ fill: tickColor, fontSize: 12 }}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#94a3b8", fontSize: 12 }}
+              tick={{ fill: tickColor, fontSize: 12 }}
               tickFormatter={(value) => `$${value / 1000}k`}
             />
             <Tooltip
               contentStyle={{
-                backgroundColor: "#fff",
-                border: "1px solid #e2e8f0",
+                backgroundColor: tooltipBg,
+                border: `1px solid ${tooltipBorder}`,
                 borderRadius: "8px",
                 boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
               }}
+              itemStyle={{ color: isDark ? "#e2e8f0" : undefined }}
+              labelStyle={{ color: isDark ? "#e2e8f0" : undefined }}
               formatter={(value) => [
                 `$${Number(value).toLocaleString()}`,
                 undefined,

@@ -2,17 +2,22 @@
 
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import { planDistributionData } from "@/data/mockData";
+import { useTheme } from "next-themes";
 
 export default function PlanDistribution() {
   const total = planDistributionData.reduce((sum, item) => sum + item.value, 0);
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
+  const tooltipBg = isDark ? "#1e293b" : "#fff";
+  const tooltipBorder = isDark ? "#334155" : "#e2e8f0";
 
   return (
-    <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
+    <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
       <div className="mb-6">
-        <h3 className="text-lg font-semibold text-gray-900">
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
           Plan Distribution
         </h3>
-        <p className="text-sm text-gray-500">Active subscriptions by tier</p>
+        <p className="text-sm text-gray-500 dark:text-gray-400">Active subscriptions by tier</p>
       </div>
       <div className="h-[220px]">
         <ResponsiveContainer width="100%" height="100%">
@@ -33,11 +38,12 @@ export default function PlanDistribution() {
             </Pie>
             <Tooltip
               contentStyle={{
-                backgroundColor: "#fff",
-                border: "1px solid #e2e8f0",
+                backgroundColor: tooltipBg,
+                border: `1px solid ${tooltipBorder}`,
                 borderRadius: "8px",
                 boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
               }}
+              itemStyle={{ color: isDark ? "#e2e8f0" : undefined }}
               formatter={(value) => [
                 Number(value).toLocaleString(),
                 undefined,
@@ -55,7 +61,7 @@ export default function PlanDistribution() {
               style={{ backgroundColor: item.color }}
             />
             <div className="flex-1">
-              <p className="text-sm font-medium text-gray-700">{item.name}</p>
+              <p className="text-sm font-medium text-gray-700 dark:text-gray-300">{item.name}</p>
               <p className="text-xs text-gray-400">
                 {((item.value / total) * 100).toFixed(1)}%
               </p>
